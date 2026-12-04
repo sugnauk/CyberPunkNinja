@@ -38,19 +38,23 @@ void fragment() {
 		// (far away or at grazing angles), so towers don't shimmer.
 		float detail = max(fwidth(u / 2.6), fwidth(wp.y / 3.4));
 		float fade = smoothstep(0.18, 0.5, detail);
+		// Glass seen edge-on mirrors the sunset in bright stripes: fade it out at steep angles too.
+		vec3 to_cam = normalize(CAMERA_POSITION_WORLD - wp);
+		fade = max(fade, smoothstep(0.75, 0.95, 1.0 - abs(dot(wn, to_cam))));
 		vec2 cell = vec2(floor(u / 2.6), floor(wp.y / 3.4));
 		vec2 f = vec2(fract(u / 2.6), fract(wp.y / 3.4));
 		bool win = f.x > 0.15 && f.x < 0.85 && f.y > 0.3 && f.y < 0.82 && wp.y > 2.0;
 		if (win) {
 			float h = hash(cell + floor(wn.xz * 3.0));
 			col = win_dark;
-			rough = 0.08;
-			metal = 0.6;
+			rough = 0.22;
+			metal = 0.3;
 			if (h > 0.82) { emit = win_warm * 1.6; }
 			else if (h > 0.74) { emit = win_cool * 1.4; }
 		}
 		col = mix(col, mix(wall_col, win_dark, 0.35), fade);
-		rough = mix(rough, 0.45, fade);
+		rough = mix(rough, 0.8, fade);
+		metal = mix(metal, 0.0, fade);
 		emit = mix(emit, win_warm * 0.12 + win_cool * 0.06, fade);
 		// floor bands
 		if (fract(wp.y / 13.6) < 0.04) { col *= 0.6; }
