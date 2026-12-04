@@ -34,6 +34,10 @@ void fragment() {
 	vec3 emit = vec3(0.0);
 	if (abs(wn.y) < 0.5) {
 		float u = abs(wn.x) > abs(wn.z) ? wp.z : wp.x;
+		// Fade the window grid to its average where it gets too fine to draw cleanly
+		// (far away or at grazing angles), so towers don't shimmer.
+		float detail = max(fwidth(u / 2.6), fwidth(wp.y / 3.4));
+		float fade = smoothstep(0.18, 0.5, detail);
 		vec2 cell = vec2(floor(u / 2.6), floor(wp.y / 3.4));
 		vec2 f = vec2(fract(u / 2.6), fract(wp.y / 3.4));
 		bool win = f.x > 0.15 && f.x < 0.85 && f.y > 0.3 && f.y < 0.82 && wp.y > 2.0;
@@ -45,6 +49,9 @@ void fragment() {
 			if (h > 0.82) { emit = win_warm * 1.6; }
 			else if (h > 0.74) { emit = win_cool * 1.4; }
 		}
+		col = mix(col, mix(wall_col, win_dark, 0.35), fade);
+		rough = mix(rough, 0.45, fade);
+		emit = mix(emit, win_warm * 0.12 + win_cool * 0.06, fade);
 		// floor bands
 		if (fract(wp.y / 13.6) < 0.04) { col *= 0.6; }
 	}

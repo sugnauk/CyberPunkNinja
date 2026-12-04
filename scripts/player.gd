@@ -25,8 +25,8 @@ const SLIDE_FRICTION := 4.0
 const WALL_MIN_SPEED := 4.5      # horizontal speed needed to catch a wall
 const WALL_RUN_SPEED := 13.0     # side wall-runs accelerate toward this
 const WALL_STICK := 2.5
-const CLIMB_V := 11.0            # vertical wall-run speed
-const CLIMB_TIME := 0.8
+const CLIMB_V := 12.5            # vertical wall-run speed
+const CLIMB_TIME := 1.0           # about 5 m of climb on a fresh wall
 const WALLJUMP_OUT := 8.5
 const WALLJUMP_UP := 10.0
 const DASH_SPEED := 26.0
@@ -37,7 +37,7 @@ const ZIP_SPEED := 34.0
 const ZIP_RANGE := 18.0
 
 # ---------------- TUNING: momentum ----------------
-const MOMENTUM_WALL := 14.0      # per second of fresh wall-running at full speed
+const MOMENTUM_WALL := 18.0      # per second of fresh wall-running at full speed
 const WALL_STALE_TIME := 3.0     # seconds on one wall before it gives nothing
 const MOMENTUM_DECAY := 5.0      # per second on the ground, out of combat
 
@@ -576,7 +576,7 @@ func _wall_jump(wish: Vector3) -> void:
 	var id := _wall_id()
 	wall_cool[id] = 0.35
 	var fresh := 1.0 - clampf(float(wall_used.get(id, 0.0)) / WALL_STALE_TIME, 0.0, 1.0)
-	momentum = minf(momentum + 8.0 * fresh + 2.0, 100.0)
+	momentum = minf(momentum + 10.0 * fresh + 2.0, 100.0)
 	fall_from = global_position.y
 	_enter(M.AIR)
 	Game.play("walljump", -4.0)

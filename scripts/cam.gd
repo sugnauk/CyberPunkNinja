@@ -15,6 +15,7 @@ var base_fov := 74.0
 var mouse_sens := 0.0024
 var pad_sens := 3.2
 var lean := 0.0
+var wall_push := Vector3.ZERO
 var title_pos := Vector3.ZERO
 var title_look := Vector3.ZERO
 
@@ -69,6 +70,12 @@ func _process(delta: float) -> void:
 	var sp: float = target._hspeed()
 	var fast := clampf((sp - 10.0) / 22.0, 0.0, 1.0)
 	var pivot: Vector3 = target.global_position + Vector3(0, 1.6, 0)
+	# On a wall, hold the camera out from the surface so the building never fills the screen.
+	if target.move == 2:
+		wall_push = wall_push.lerp(target.wall_n * (2.2 if not target.wall_vertical else 3.0), clampf(6.0 * delta, 0.0, 1.0))
+	else:
+		wall_push = wall_push.lerp(Vector3.ZERO, clampf(3.0 * delta, 0.0, 1.0))
+	pivot += wall_push
 	global_position = global_position.lerp(pivot, clampf(20.0 * delta, 0.0, 1.0)) + Game.kick
 	Game.kick = Game.kick.lerp(Vector3.ZERO, clampf(14.0 * delta, 0.0, 1.0))
 

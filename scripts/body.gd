@@ -137,6 +137,7 @@ static func enemy(owner_node: Node3D, kind: String) -> Dictionary:
 			part(body, box(Vector3(0.3, 0.18, 0.2)), flesh, Vector3(0, 0.02, 0))
 			part(body, box(Vector3(0.24, 0.3, 0.26)), shell, Vector3(0, 0.78, -0.04), Vector3(0.3, 0, 0))
 			part(body, box(Vector3(0.18, 0.03, 0.02)), eye, Vector3(0, 0.8, -0.18))
+			part(body, box(Vector3(0.14, 0.14, 0.02)), eye, Vector3(0, 0.38, -0.13))   # a glowing core: readable in a crowd
 			part(body, box(Vector3(0.09, 0.8, 0.09)), shell, Vector3(-0.3, 0.2, 0), Vector3(0, 0, 0.12))
 			part(sword, box(Vector3(0.05, 0.05, 0.7)), flesh, Vector3(0, 0, -0.35))
 		"hunter":

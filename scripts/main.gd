@@ -533,7 +533,8 @@ func _movetest_step() -> void:
 		player.respawn(Vector3(0, 21.5, 2))
 	if f == 660:
 		_hold("move_forward", true)
-	if f == 700:
+		_tap("jump")
+	if f == 690:
 		_hold("move_forward", false)
 		_tap("heavy")
 	if f % 10 == 0:
@@ -608,16 +609,24 @@ func _showcase_step() -> void:
 		455:
 			_tap("light")
 		470:
-			player.respawn(Vector3(0, 21.5, 2))
-			_aim(Vector3(0, -0.2, 1))
-		490:
-			_hold("move_forward", true)
-		520:
-			_hold("move_forward", false)
+			# Leap from high above the swarm and dive into it.
+			var c := Vector3.ZERO
+			var n := 0
+			for e in Game.enemies(get_tree()):
+				if e.is_alive():
+					c += e.global_position
+					n += 1
+			if n > 0:
+				c /= n
+			player.respawn(c + Vector3(0, 16, 9))
+			player.velocity = Vector3(0, 4, -3)
+			_aim(Vector3(0, 0, -1))
+		480:
+			cam.pitch = -0.6
 			_tap("heavy")
-		540:
+		486:
 			_shot("06-dive")
-		560:
+		503:
 			_shot("07-dive-impact")
 		640:
 			player.momentum = 80.0
