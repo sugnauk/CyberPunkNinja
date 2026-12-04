@@ -133,6 +133,9 @@ func _environment() -> void:
 	sun.light_color = Color(1.0, 0.66, 0.42)
 	sun.light_energy = 1.3 if web else 2.0
 	sun.shadow_enabled = true
+	# The sun grazes the tower faces at this low angle; extra bias stops striped shadow acne.
+	sun.shadow_bias = 0.08
+	sun.shadow_normal_bias = 2.5
 	sun.directional_shadow_max_distance = 140.0
 	sun.light_volumetric_fog_energy = 2.5
 	add_child(sun)
